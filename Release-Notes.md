@@ -1,9 +1,68 @@
 # Release Notes
 
+## beta1.0.1
+
+- authority 精确为 `approval|autonomous|super`，behavior 精确为
+  `serial|parallel`；两者正交，六种组合均有结构化回归。
+- 普通 super parallel 只走 native；superCC 使用独立入口、task store、dossier、
+  transport、admission 和 lifecycle，不与 native 共存、切换或回退。
+- 修复 semantic template 生产者/消费者不一致；无效 authority revision 在准入前
+  fail closed，保持零 dispatch 与无手工绕过。
+- capability snapshot 在三省审议前解析并缓存，覆盖 skill、MCP、plugin、CLI 和
+  script 建议，无需为只读 snapshot 派生吏部官署。
+- npm 版本为 `1.0.1-beta.0`，继续使用 `beta` dist-tag。
+
+## beta1.0.0-hotfix-v2
+
+状态：Windows npm online-install 修复候选；最终状态由新 tag、Release、npm 与
+空白机回执证明。
+
+### 主要修复
+
+- npm Python launcher 在入口统一使用 UTF-8 stdout/stderr，避免 GBK 控制台打印
+  结构化 postinstall receipt 时触发 `UnicodeEncodeError`。
+- 新增严格 GBK stream 行为回归，直接验证 `U+FFFD` 能以 UTF-8 输出。
+- npm 版本为 `1.0.0-beta.0.hotfix.2`；已发布 v1 保留不可变并由 v2 取代。
+
+### 保持不变
+
+- ordinary/superCC carrier pointer 与 CLI archive receipt 修复沿用 v1。
+- 安装命令、五根、许可、pending/private 零访问与史馆保护边界不变。
+
+## beta1.0.0-hotfix-v1
+
+状态：hotfix source candidate；安装、tag、GitHub Release 与 npm 由最终发布回执证明。
+
+### 主要修复
+
+- 普通 `super并行` 与 superCC 改为独立结构化选择：共享官署 profile 不拆分，
+  carrier pointer 分别指向普通 dossier 与显式可见 dossier。
+- 普通 Codex role/probe 不再加载或回显 superCC、squad、zellij 与可见拓扑。
+- 统一 CLI 的 `shiguan archive-checkpoint` 输出带哈希的结构化回执；诏令编号、
+  古制谱系和作业 AI 只能逐字取自该回执。
+- 完整 root+dossier+profile 预载最大 20,173 bytes；cold/warm p50 提升
+  88.60%/99.33%，保持单解释器快速路径。
+- hotfix npm 版本为 `1.0.0-beta.0.hotfix.1`，不覆盖 `1.0.0-beta.0`。
+
+### 保持不变
+
+- 安装命令：`npm install @rowlandl/decretum-matrix@beta --registry=https://npm.pkg.github.com`。
+- canonical skill/invocation：`decretum-matrix` / `$decretum-matrix`。
+- pending/private 正文保持零访问，史馆实录不被安装覆盖。
+
 ## beta1.0.0
 
-状态：final-stage source accepted。源码、SBOM、release/package、npm candidate
-身份和工作包 A-G 已完成串行源码验收；候选包、安装和最终验收仍由外置回执证明。
+状态：已发布基线 + coverage revision source accepted。原 tag、五项 GitHub 资产与
+npm `1.0.0-beta.0` 保持首次发布证据；覆盖候选、安装和再次发布由新回执证明。
+
+### 覆盖修订
+
+- shared `references` 增加 local-only Git 管理 hub，严格 allowlist 且无 remote。
+- Codex/Claude Code/Hermes 原生记忆保持独立仓库，通过 registry、双向 link、
+  native/shared commit 和 paired receipt 形成可验证联邦。
+- 空白机只读探测不写入；显式授权后创建三类 canonical memory root 并统一纳入史馆。
+- GBrain recall 携带路径裁剪后的 Git provenance，仍为 advisory、无执行权。
+- GitHub 每版 Release 改为简短说明，beta1.0.0 设为 Latest；README 恢复品牌图标。
 
 ### 当前边界
 
@@ -11,9 +70,8 @@
 - 已接受前序版本：`beta0.5.13`。
 - 版本直接从 `beta0.5.13` 跳至 `beta1.0.0`；未创建任何中间 beta0.5.x
   release 或第二 worktree。
-- 非 Super CC source gates 为 34/34 PASS；当前桌面会话不在要求的终端运行时内，
-  八项 Super CC 专项检查记录为 `NOT_RUN`，不削弱产品合同。
-- push、tag、GitHub Release、npm publish 和资产上传均未授权、未执行。
+- 43 项 candidate source step 均有 PASS 证据；live install/runtime 仍由后续门验证。
+- 当前 GitHub Release metadata 已更新；覆盖 tag/资产/npm 尚未执行。
 - pending/private 正文保持零访问。
 
 ## beta0.5.13

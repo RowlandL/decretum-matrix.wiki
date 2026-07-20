@@ -41,6 +41,13 @@ state/evidence 为 `court-runtime`，memory 为 `shiguan-gbrain`。
 `execution_authority=false`、`current_decree_precedence=true`。因此不同治理实现
 可以共用相同召回结果，但历史记忆不能覆盖最新用户旨意。
 
+共享 `references` 根同时承载一个 local-only Git 管理 hub。它用稳定 registry、
+工具 namespace、双向 managed link 和 paired receipt 连接 Codex、Claude Code、
+Hermes 各自的原生记忆仓库；跨仓库提交不伪装成原子事务。GBrain 只读取裁剪后的
+store/commit/transaction provenance，不暴露本机 native root 或 git-dir。
+空白机的 probe 不写入；显式 apply 才创建 Codex、Claude Code、Hermes 的 canonical
+memory root 与 entrypoint，并将三者全部登记到史馆。
+
 ### 治理实现
 
 三省六部完整保留太子、三省、六部、工坊、会审、回奏、差遣、复核和古制表达。
@@ -55,6 +62,22 @@ reviewer 负责裁定和验证，executor 负责行动。它不是默认实现�
 Codex、Hermes、CLI、superCC、skills、MCP 和 scripts 将有界差遣映射到当前宿主
 能力，并回传既有结构化结果。适配器不能改变直接上级、权限、写集、安全门、
 pending body 边界或治理实现的角色职责。
+
+执行路由固定为三个相互独立的结构化维度：`authority` 只能是
+`approval|autonomous|super`，`behavior` 只能是 `serial|parallel`，`runtime`
+只能由启动入口确定为 `native|superCC`。`super parallel` 仅表示
+`authority=super, behavior=parallel, runtime=native`，不得探测或选择 superCC。
+superCC 只能从自己的 zellij+squad 入口启动；同一 task/process 不得在 native 与
+superCC 之间共存、切换或回退。native 使用 `court.native.task` 状态命名空间和
+ordinary office dossiers，superCC 使用 `court.supercc.task` 状态命名空间和
+superCC dossiers。二者只共享中性的层级/standing-profile 配置 pointer/hash，
+不共享 task state、transport、admission 或 lifecycle。
+
+固定开朝快路在三省审议前读取并缓存当前 capability index，形成包含
+skill、MCP、plugin、CLI 和 script 建议分配的结构化 snapshot，再把 snapshot
+pointer/hash 与官署 preload 一起交给中书、门下和尚书。吏部维护 registry，读取
+snapshot 本身不要求额外派遣吏部官署；缺失、陈旧或损坏的 index 只触发一次有界
+维护差遣，不创建第二 registry、daemon 或 umbrella CLI。
 
 ### 呈现层
 
@@ -74,7 +97,8 @@ release；shared Shiguan 管本机 records、indexes、memory decisions 与投�
 双写成同一个 ledger。
 
 Codex、Claude 与 Hermes 的 native memory 继续归各自 loader/store 管理。共享
-史馆只保存 metadata、裁定和引用，不复制原生私有正文或 Git objects。
+史馆只保存 metadata、裁定、registry 和引用，不复制原生私有正文或 native Git
+objects。共享仓库无 remote，native 仓库独立存在；不使用 submodule/subtree。
 
 现有实现复用文件锁、原子替换、目录 fsync、generation/digest CAS、operation
 marker、preimage、receipt、reconcile 与 rollback，不依赖新的 service、DB、MQ
